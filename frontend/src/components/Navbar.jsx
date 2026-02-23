@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Navbar = ({ currentView, setView }) => {
+const Navbar = ({ user, onLogout }) => {
     return (
         <nav className="bg-white shadow-sm border-b">
             <div className="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -12,26 +12,28 @@ const Navbar = ({ currentView, setView }) => {
                     </div>
                     <span className="text-xl font-bold text-gray-800">VeriCheck</span>
                 </div>
-                <div className="flex space-x-1 bg-gray-100 p-1 rounded-xl">
-                    <button
-                        onClick={() => setView('student')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === 'student'
-                                ? 'bg-white text-indigo-600 shadow-sm'
-                                : 'text-gray-500 hover:text-gray-700'
-                            }`}
-                    >
-                        Student
-                    </button>
-                    <button
-                        onClick={() => setView('teacher')}
-                        className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${currentView === 'teacher'
-                                ? 'bg-white text-indigo-600 shadow-sm'
-                                : 'text-gray-500 hover:text-gray-700'
-                            }`}
-                    >
-                        Teacher
-                    </button>
-                </div>
+
+                {user ? (
+                    <div className="flex items-center space-x-4">
+                        <div className="text-right">
+                            <div className="text-sm font-semibold text-gray-800">{user.username}</div>
+                            <div className="text-xs text-gray-500 capitalize">{user.role} dashboard</div>
+                        </div>
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-100">
+                            {user.role === 'teacher' ? 'Teacher' : 'Student'}
+                        </span>
+                        <button
+                            onClick={onLogout}
+                            className="px-3 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-red-600 hover:bg-red-50 transition-colors"
+                        >
+                            Logout
+                        </button>
+                    </div>
+                ) : (
+                    <div className="text-sm text-gray-500">
+                        Please sign in to access your dashboard
+                    </div>
+                )}
             </div>
         </nav>
     )
